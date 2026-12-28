@@ -1,0 +1,50 @@
+---
+layout: post
+title: 'Old silicon, new tricks: Running local AI on a Mid-2012 MacBook Pro'
+date: '2026-11-25 12:18:23 +0000'
+tags:
+- Computing
+- AI
+- LLMs
+permalink: "/2026/11/old-silicon-new-tricks-running-local-ai.html"
+---
+<h4 style="text-align: left;"><span style="font-family: helvetica; font-size: large;">Part 1 of the Ivy Bridge AI lab series</span></h4>
+<p><span style="font-family: helvetica; font-size: medium;">Being a tech enthusiast is sometimes difficult, as you might not always be able to financially keep up with the constant evolution of computer hardware, so you have to choose your battles wisely.</span></p>
+<p><span style="font-family: helvetica; font-size: medium;">Most of the times, one of these battles is simply not chosen, either because a piece of tech "still works fine", or because you have grown very attached to it, but... Sometimes I tend to exaggerate.</span></p>
+<p><span style="font-family: helvetica; font-size: medium;">Currently my main Mac is a Mid-2012 MacBook Pro (yes, you read that one right). It has been faithfully by my side for almost 15 years now and so far it has never let me down. Being one of the last Macs that were user-expandable, of course I've made some modifications on it over the years, so its current specs are:</span></p><table><thead><tr><th></th><th><span style="font-family: helvetica; font-size: medium;"><br /></span></th></tr></thead><tbody><tr><td><span style="font-family: helvetica; font-size: medium;"><b>Model</b>:</span></td>
+<td><span style="font-family: helvetica; font-size: medium;"><span>&nbsp;&nbsp; &nbsp;</span>MacBook Pro 9,2 (13-inch, Mid-2012)</span></td>
+</tr>
+<tr>
+<td><span style="font-family: helvetica; font-size: medium;"><b>CPU</b>:</span></td>
+<td><span style="font-family: helvetica; font-size: medium;"><span>&nbsp;&nbsp; &nbsp;</span>2.5 GHz Dual-Core Intel Core i5 ("Ivy Bridge")</span></td>
+</tr>
+<tr>
+<td><span style="font-family: helvetica; font-size: medium;"><b>Graphics</b>:</span></td>
+<td><span style="font-family: helvetica; font-size: medium;"><span>&nbsp;&nbsp; &nbsp;</span>Intel HD Graphics 4000 1536 MB (Shared)</span></td>
+</tr>
+<tr>
+<td><span style="font-family: helvetica; font-size: medium;"><b>RAM</b>:</span></td>
+<td><span style="font-family: helvetica; font-size: medium;"><span>&nbsp;&nbsp; &nbsp;</span>16 GB 1600 MHz DDR3</span></td>
+</tr>
+<tr>
+<td><span style="font-family: helvetica; font-size: medium;"><b>Storage</b>:</span></td>
+<td><span style="font-family: helvetica; font-size: medium;"><span>&nbsp;&nbsp; &nbsp;</span>Crucial CT2000MX500SSD1 2TB SSD</span></td>
+</tr>
+<tr>
+<td><span style="font-family: helvetica; font-size: medium;"><b>OS</b>:</span></td>
+<td><span style="font-family: helvetica; font-size: medium;"><strong><span>&nbsp;&nbsp; &nbsp;</span>Native Triple-Boot:</strong><br /><span>&nbsp;&nbsp; &nbsp;</span>macOS Tahoe 26.7.3 (via <a href="https://dortania.github.io/OpenCore-Legacy-Patcher/" target="_blank">OCLP</a>)<br /><span>&nbsp;&nbsp; &nbsp;</span>Windows 11 26H2<br /><span>&nbsp;&nbsp; &nbsp;</span>Ubuntu Linux 26.10</span></td>
+</tr>
+</tbody>
+</table>
+<p><span style="font-family: helvetica; font-size: medium;">Even so, being a 2012 machine, it's a wonder that it can still be productive and that it can still keep up with all my computing needs, including <em>a ton</em> of emulators and VMs to run all my retro-computing <em>brouhaha</em>. It won't win any race by any stretch of the imagination, but it gets the job done, and that's what counts. </span></p>
+<p><span style="font-family: helvetica; font-size: medium;">As it is, its versatility has helped me stay current with almost all new technology, with one exception: AI. Anyway, as is my <a aria-label="https://roundrects.arosania.dev/2025/01/when-theres-want-theres-will.html" class="external-link" data-tooltip-position="top" href="https://roundrects.arosania.dev/2025/01/when-theres-want-theres-will.html" rel="noopener nofollow" target="_blank">wont</a>, I have been learning this topic as I usually do: Reading and grasping the core concepts as much as possible, with as much, or as little, experimentation I can manage on my work-issued machine. This can take you only so far, however, so I started poking around for a "solution".</span></p>
+<p><span style="font-family: helvetica; font-size: medium;">My machine has no Apple Silicon and no Nvidia graphics card. Also, the processor is several generations old, ancient by today's standards, so it's impossible to run "decent" local models on it, right? RIGHT?</span></p>
+<p><span style="font-family: helvetica; font-size: medium;">Well... What if it wasn't? I have done crazy things with this machine, so why can't I try one more, maybe a bit crazier than the rest? I mean, what's the worst that could possibly happen, save for a melted mess of silicon in an otherwise pristine mainboard?</span></p>
+<p><span style="font-family: helvetica; font-size: medium;">And that simple idea led me to this: An experiment to find out whether modern LLMs can run <em>usefully</em> on a machine that was designed long before they existed. </span></p>
+<p><span style="font-family: helvetica; font-size: medium;">Why? Because it's fun!</span></p>
+<p><span style="font-family: helvetica; font-size: medium;"><code>"Mister Mallory, why do you want to climb Mount Everest?"</code><br />
+<code>"Because it's there!"</code></span></p>
+<p><span style="font-family: helvetica; font-size: medium;">Well, also because <em>experimentation helps you learn</em>. And if you take nothing more from this post, let it be this: <em>No learning is ever wasted</em>.</span></p>
+<p><span style="font-family: helvetica; font-size: medium;">So come with me into this series. We'll see how far a Mid-2012 MacBook Pro, llama.cpp, and patience, can take us, and how much we can learn about hardware and LLMs in the process.</span></p>
+<p><span style="font-family: helvetica; font-size: medium;">And, to borrow a line from Captain Jean-Luc Picard (RIP, Sir Patrick Stewart. You'll be sorely missed)... </span></p>
+<p><span style="font-family: helvetica; font-size: medium;">"<em>Engage!</em>"</span></p>
