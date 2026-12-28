@@ -6,3 +6,6 @@ vendor
 
 # macOS Finder metadata
 .DS_Store
+
+# Generated integrity audit reports
+audit_site_report.txt
