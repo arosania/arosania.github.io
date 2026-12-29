@@ -25,3 +25,6 @@ exclude:
   - audit_rendered.py
   - audit_site_report.txt
   - fidelity-review.txt
+
+  # Experimental visual design
+design_variant: beta

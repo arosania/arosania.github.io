@@ -9,5 +9,8 @@
     {%- include google-analytics.html -%}
   {%- endif -%}
   <link rel="stylesheet" href="{{ '/assets/platinum.css' | relative_url }}">
+  {% if site.design_variant == "beta" %}
+    <link rel="stylesheet" href="{{ '/assets/heritage.css' | relative_url }}">
+  {% endif %}
   <link rel="icon" type="image/x-icon" href="{{ '/favicon.ico' | relative_url }}">
 </head>
