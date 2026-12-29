@@ -75,7 +75,7 @@ Not winning any races here (by any stretch of the imagination), but it worked, w
 
 After that first success, next in line was, of course, benchmarking the CPU. Which load gives us the most, performance-wise? This answer was needed to maximize results moving forward. 
 
-For this we went with llama-bench, adjusting accordingly the --threads parameter:
+For this we went with llama-bench, adjusting accordingly the `--threads` parameter:
 
 ```bash
 MODEL="$HOME/AI-Lab/models/qwen2.5-1.5b/qwen2.5-1.5b-instruct-q4_k_m.gguf"
