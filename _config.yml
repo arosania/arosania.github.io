@@ -7,7 +7,7 @@ description: >-
 
 # Keep the local development setup working.
 # Production URL will be finalized during deployment.
-url: ""
+url: "https://arosania.github.io"
 baseurl: ""
 
 # Theme baseline — subject to design changes.
