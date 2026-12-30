@@ -1,6 +1,6 @@
 # RoundRects — Jekyll configuration
 
-title: "RoundRects"
+title: "roundRects()"
 description: >-
   A blog about technology, retro computing, music,
   life, and occasional ramblings.
@@ -12,6 +12,10 @@ baseurl: ""
 
 # Theme baseline — subject to design changes.
 theme: minima
+
+# Navigation
+header_pages:
+  - about.markdown
 
 plugins:
   - jekyll-feed
