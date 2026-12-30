@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang | default: "en" }}">
+
+  {%- include head.html -%}
+
+  <body>
+
+    {%- include header.html -%}
+
+    <main class="page-content" aria-label="Content">
+      <div class="wrapper">
+
+         {% if site.design_variant == "beta" %}
+           <div class="rr-window-titlebar">
+             <span class="rr-title-stripes" aria-hidden="true"></span>
+
+             <span class="rr-window-title">
+             roundRects() —
+              {% if page.url == "/" %}
+             Journal
+             {% elsif page.layout == "post" %}
+              {{ page.title | escape }}
+              {% else %}
+              {{ page.title | default: "Journal" | escape }}
+             {% endif %}
+             </span>
+
+             <span class="rr-title-stripes" aria-hidden="true"></span>
+             
+    </div>
+  {% endif %}
+
+        {{ content }}
+      </div>
+    </main>
+
+    {%- include footer.html -%}
+
+  </body>
+
+</html>

@@ -72,38 +72,67 @@ body {
     4px 4px 0 rgba(0,0,0,.12);
 }
 
-/* Striped System 7-style title bar */
 
-.page-content > .wrapper::before {
-  content: "roundRects() — Journal";
-  display: block;
+/*
+ * roundRects() — Classic Macintosh title bar
+ */
+
+.rr-window-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 
   margin: -44px -52px 38px;
-  padding: 10px 12px;
+  padding: 8px 12px;
 
+  background: #dedede;
   border-bottom: 2px solid #444;
+  min-width: 0;
+}
 
-  text-align: center;
+.rr-title-stripes {
+  flex: 1;
+  min-width: 12px;
+  height: 13px;
+
+  background: repeating-linear-gradient(
+    to bottom,
+    #dedede 0,
+    #dedede 2px,
+    #888 2px,
+    #888 3px
+  );
+}
+
+.rr-window-title {
+  flex: 0 1 auto;
+  min-width: 0;
+
+  padding: 0 7px;
+  background: #dedede;
+
+  color: #171717;
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: .01em;
+  line-height: 1.4;
+  text-align: center;
 
-  color: #111;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
-  background:
-    repeating-linear-gradient(
-      to bottom,
-      #e8e8e8 0,
-      #e8e8e8 2px,
-      #aaa 2px,
-      #aaa 3px
-    );
+@media (max-width: 700px) {
+  .rr-window-titlebar {
+    margin: -26px -20px 26px;
+    padding: 7px 8px;
+    gap: 5px;
+  }
 
-  text-shadow:
-    -4px 0 #e8e8e8,
-    4px 0 #e8e8e8,
-    -8px 0 #e8e8e8,
-    8px 0 #e8e8e8;
+  .rr-window-title {
+    font-size: 12px;
+    padding: 0 4px;
+  }
 }
 
 /* Editorial content */
@@ -158,23 +187,6 @@ th, td {
 }
 
 /* Responsive adjustments */
-
-@media (max-width: 700px) {
-  .page-content > .wrapper::before {
-    margin: -26px -20px 26px;
-    padding: 8px;
-  }
-
-  .site-nav .page-link {
-    border: 0;
-    box-shadow: none;
-    background: transparent;
-  }
-
-  .site-nav .page-link:hover {
-    background: transparent;
-  }
-}
 
 /*
  * RoundRects — Code and terminal output wrapping
