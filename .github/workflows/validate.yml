@@ -1,0 +1,46 @@
+name: Validate roundRects()
+
+on:
+  push:
+    branches:
+      - design/platinum-prototypes
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4.1'
+          bundler-cache: true
+
+      - name: Build Jekyll site
+        run: bundle exec jekyll build
+
+      - name: Audit historical structure
+        run: python3 audit_structure.py
+
+      - name: Audit links and archived images
+        run: python3 audit_site.py
+
+      - name: Confirm production entry points
+        run: |
+          test -f _site/index.html
+          test -f _site/archive/index.html
+          test -f _site/feed.xml
+          test -f _site/favicon.ico
+          test -f _site/assets/platinum.css
+          test -f _site/assets/heritage.css
+          echo "All required entry points exist."
