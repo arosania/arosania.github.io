@@ -15,6 +15,7 @@ theme: minima
 
 # Navigation
 header_pages:
+  - archive.html
   - about.markdown
 
 plugins:

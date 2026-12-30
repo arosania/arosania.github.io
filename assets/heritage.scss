@@ -231,3 +231,61 @@ th, td {
   margin-top: 24px;
   margin-bottom: 20px;
 }
+
+/*
+ * roundRects() — Finder-inspired archive
+ */
+
+.archive-intro {
+  color: #555;
+  margin-bottom: 32px;
+}
+
+.archive-year {
+  margin: 32px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #444;
+  font-size: 1.45rem;
+}
+
+.archive-list {
+  list-style: none;
+  padding-left: 0;
+  margin-left: 0;
+}
+
+.archive-entry {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: baseline;
+  padding: 10px 12px;
+  border-bottom: 1px solid #ddd;
+}
+
+.archive-entry:nth-child(even) {
+  background: #f3f3f3;
+}
+
+.archive-date {
+  color: #666;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.archive-entry a {
+  color: #222;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.archive-entry a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 500px) {
+  .archive-entry {
+    grid-template-columns: 1fr;
+    row-gap: 3px;
+  }
+}
